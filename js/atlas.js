@@ -257,9 +257,11 @@
     if (!S.vis[k]) { S.vis[k] = true; const cb = document.getElementById('cb-' + k); if (cb) cb.checked = true; show(k); }
     const l = it.l;
     let ll;
-    if (l.getBounds) { map.fitBounds(l.getBounds(), { maxZoom: 13, padding: [30, 30] }); ll = l.getBounds().getCenter(); }
-    else { ll = l.getLatLng(); map.setView(ll, Math.max(map.getZoom(), 13)); }
-    setTimeout(() => L.popup({ maxWidth: 360 }).setLatLng(ll).setContent(popupHTML(k, l.feature.properties)).openOn(map), 350);
+    map.closePopup();
+    if (l.getBounds) { ll = l.getBounds().getCenter(); map.fitBounds(l.getBounds(), { maxZoom: 13, padding: [30, 30], animate: false }); }
+    else { ll = l.getLatLng(); map.setView(ll, Math.max(map.getZoom(), 13), { animate: false }); }
+    L.popup({ maxWidth: 360, autoPan: false }).setLatLng(ll).setContent(popupHTML(k, l.feature.properties)).openOn(map);
+    if (window.innerWidth <= 820) setPanel(false);
     closeRes(); $('#q').value = it.t;
   }
   $('#q').addEventListener('input', e => search(e.target.value));
