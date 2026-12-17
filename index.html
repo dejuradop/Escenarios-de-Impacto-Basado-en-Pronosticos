@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Atlas Territorial Interactivo – Escenarios de impacto El Niño 2026 (Ecuador)</title>
+<meta name="claude:search" content="Visor cartográfico web con ocho pestañas, una por informe técnico, sobre escenarios de inundaciones y movimientos en masa en Ecuador. Permite activar capas, ver leyendas, ajustar transparencia, buscar lugares y consultar atributos con clic. Estilo institucional azul, similar a un geoportal o atlas temático.">
+<meta name="description" content="Atlas web de ocho informes técnicos de pronóstico basado en impactos, exposición, accesibilidad, impactos humanitarios y brechas de asistencia ante amenazas hidrometeorológicas en Ecuador (diciembre de 2026).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="css/atlas.css">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="hdr">
+  <div class="hdr-txt">
+    <h1>ATLAS TERRITORIAL INTERACTIVO</h1>
+    <p class="hdr-sub">Escenarios de amenaza, exposición, impactos humanitarios y capacidades de respuesta ante inundaciones y movimientos en masa · Ecuador, diciembre de 2026</p>
+  </div>
+  <div class="hdr-meta">
+    <span id="hdr-credit"></span>
+    <button id="btn-about" class="hdr-btn" type="button" aria-haspopup="dialog">Acerca del atlas</button>
+  </div>
+</header>
+
+<nav class="tabs" id="tabs" role="tablist" aria-label="Informes"></nav>
+
+<main class="main">
+  <aside class="panel" id="panel" aria-label="Información y capas">
+    <section class="info" id="info"></section>
+    <section class="layers">
+      <h3 class="sec-h"><span>Capas del informe</span></h3>
+      <div id="lyr-report"></div>
+      <h3 class="sec-h base"><span>BASE · límites territoriales</span></h3>
+      <div id="lyr-base"></div>
+      <h3 class="sec-h base"><span>Mapa de fondo</span></h3>
+      <div id="lyr-basemap" class="basemaps"></div>
+    </section>
+  </aside>
+  <button id="panel-toggle" class="panel-toggle" type="button" aria-controls="panel" aria-expanded="true" title="Mostrar u ocultar el panel">‹</button>
+  <div id="map" class="map" role="application" aria-label="Mapa"></div>
+  <div class="search" id="search">
+    <input id="q" type="search" placeholder="Buscar cantón, parroquia, comunidad…" autocomplete="off" aria-label="Buscar elementos">
+    <ul id="q-res" class="q-res" role="listbox"></ul>
+  </div>
+  <div class="coords" id="coords">Lat –, Lon –</div>
+</main>
+
+<dialog id="about" class="about">
+  <form method="dialog"><button class="x" aria-label="Cerrar">×</button></form>
+  <h2>Acerca del atlas</h2>
+  <p>Este atlas reúne en un solo visor los ocho informes técnicos elaborados entre el 9 y el 16 de diciembre de 2026 sobre los escenarios de inundaciones y movimientos en masa asociados al evento El Niño en Ecuador: pronóstico basado en impactos, exposición de la población y de la infraestructura, accesibilidad, impactos humanitarios y capacidades de respuesta.</p>
+  <p><b>Uso:</b> elija un informe en las pestañas; active o desactive sus capas en el panel izquierdo, ajuste la transparencia y el orden, y haga clic sobre los elementos para consultar sus atributos. Las capas BASE están disponibles en todas las pestañas.</p>
+  <p><b>Nota:</b> las cifras son escenarios de planificación; no constituyen afectaciones confirmadas ni sustituyen la evaluación inicial de necesidades en terreno (EVIN). Las geometrías se simplificaron para la web.</p>
+  <p><b>Fuentes:</b> SNGR (susceptibilidad, eventos 2026, alojamientos temporales, Plan de Acción El Niño 2026-2027) · IIGE · INEC, CPV 2022 · CONALI 2022 · MIT · MSP · MINEDUC · ARCONEL · INAMHI · NOAA (GOES-19, VIIRS) · CPTEC/INPE, ECMWF, GFS/NCEP · INOCAR · OpenStreetMap. Datos abiertos.</p>
+  <p id="about-credit"></p>
+</dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="js/config.js"></script>
+<script src="js/atlas.js"></script>
+</body>
+</html>
