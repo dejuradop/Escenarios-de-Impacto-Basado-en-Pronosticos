@@ -38,16 +38,16 @@ Informes 1 y 2;Escenarios_Impacto_ecu.qgz;muyaltasuscmovmasa — geometras_corre
 Informes 1 y 2;Escenarios_Impacto_ecu.qgz;rios_dobles;;;Excluida;"Insumo de cálculo o capa nacional de gran volumen; no es un resultado final del informe";5928.0;;;;7
 Informes 1 y 2;Escenarios_Impacto_ecu.qgz;API_IDW_2026-12-09_utm;;;Excluida;"Insumo de cálculo o capa nacional de gran volumen; no es un resultado final del informe";140.0;;;;2
 Informes 1 y 2;Escenarios_Impacto_ecu.qgz;API_IDW_2026-12-09;;;Excluida;"Ráster: no se publica (decisión del usuario); el pronóstico 14–20 dic se publica vectorizado";698.8;;;;0
-Informes 1 y 2;Escenarios_Impacto_ecu.qgz;Google Labels;;;Excluida;Servicio de teselas: se reemplaza por mapas de fondo libres (CARTO, OSM, Esri, OpenTopoMap);;;;;0
+Informes 1 y 2;Escenarios_Impacto_ecu.qgz;Google Labels;;;Excluida;Servicio de teselas: se reemplaza por mapas de fondo libres (Esri, OpenStreetMap, OpenTopoMap);;;;;0
 Informes 1 y 2;Escenarios_Impacto_ecu.qgz;lluvias_cor — cortado;;;Excluida;"Insumo de cálculo o capa nacional de gran volumen; no es un resultado final del informe";832.0;;;;5
 Informes 1 y 2;Escenarios_Impacto_ecu.qgz;LIMITE_CANTONAL_CONALI_CNE_2022;;;Excluida;Duplicado de la capa BASE;95431.4;;;;4
 Informes 1 y 2;Escenarios_Impacto_ecu.qgz;Límites Provinciales;;;Excluida;Duplicado de la capa BASE;6928.0;;;;3
 Informes 1 y 2;Escenarios_Impacto_ecu.qgz;movmasa_ecu — suscep_movimiento_masa;;;Excluida;"Insumo de cálculo o capa nacional de gran volumen; no es un resultado final del informe";812660.0;;;;13
-Informes 1 y 2;Escenarios_Impacto_ecu.qgz;Google Road;;;Excluida;Servicio de teselas: se reemplaza por mapas de fondo libres (CARTO, OSM, Esri, OpenTopoMap);;;;;0
+Informes 1 y 2;Escenarios_Impacto_ecu.qgz;Google Road;;;Excluida;Servicio de teselas: se reemplaza por mapas de fondo libres (Esri, OpenStreetMap, OpenTopoMap);;;;;0
 Informes 1 y 2;Escenarios_Impacto_ecu.qgz;hillshade11;;;Excluida;"Ráster: no se publica (decisión del usuario); el pronóstico 14–20 dic se publica vectorizado";374609.4;;;;0
-Informes 1 y 2;Escenarios_Impacto_ecu.qgz;Google Satellite Hybrid;;;Excluida;Servicio de teselas: se reemplaza por mapas de fondo libres (CARTO, OSM, Esri, OpenTopoMap);;;;;0
+Informes 1 y 2;Escenarios_Impacto_ecu.qgz;Google Satellite Hybrid;;;Excluida;Servicio de teselas: se reemplaza por mapas de fondo libres (Esri, OpenStreetMap, OpenTopoMap);;;;;0
 Informes 1 y 2;Escenarios_Impacto_ecu.qgz;Cantones colindantes;;;Excluida;Excluida y eliminada del proyecto: fuente rota y sin uso (decisión del usuario);;;;;0
-Informes 1 y 2;Escenarios_Impacto_ecu.qgz;Esri Topo;;;Excluida;Servicio de teselas: se reemplaza por mapas de fondo libres (CARTO, OSM, Esri, OpenTopoMap);;;;;0
+Informes 1 y 2;Escenarios_Impacto_ecu.qgz;Esri Topo;;;Excluida;Servicio de teselas: se reemplaza por mapas de fondo libres (Esri, OpenStreetMap, OpenTopoMap);;;;;0
 Informe 8 - Capacidades de respuesta y brechas;Dashboard_Pronostico basado en impactos.qgz;Demanda de asistencia por cantón (escenario medio);;;Excluida;"Capa intermedia; el resultado final del informe ya está publicado";51652.0;;;;26
 Informe 8 - Capacidades de respuesta y brechas;Dashboard_Pronostico basado en impactos.qgz;Hospitales operativos por cantón (fuera de zona expuesta);;;Excluida;"Capa intermedia; el resultado final del informe ya está publicado";22572.0;;;;18
 Informe 8 - Capacidades de respuesta y brechas;Dashboard_Pronostico basado en impactos.qgz;Comunidades – acceso en el escenario 14–19 dic;;;Excluida;"Capa intermedia; el resultado final del informe ya está publicado";47016.0;;;;15
@@ -123,7 +123,7 @@ Capas base (comunes a los informes 3, 4 y 5);Dashboard_Pronostico basado en impa
 Capas base (comunes a los informes 3, 4 y 5);Dashboard_Pronostico basado en impactos.qgz;base 2026;;;Excluida;"Insumo de cálculo o capa nacional de gran volumen; no es un resultado final del informe";2684.7;;;;81
 Capas base (comunes a los informes 3, 4 y 5);Dashboard_Pronostico basado en impactos.qgz;Ríos;;;Excluida;"Insumo de cálculo o capa nacional de gran volumen; no es un resultado final del informe";19428.0;;;;14
 Capas base (comunes a los informes 3, 4 y 5);Dashboard_Pronostico basado en impactos.qgz;DEM_ECU;;;Excluida;"Ráster: no se publica (decisión del usuario); el pronóstico 14–20 dic se publica vectorizado";1913841.9;;;;0
-Capas base (comunes a los informes 3, 4 y 5);Dashboard_Pronostico basado en impactos.qgz;Google Satellite Hybrid;;;Excluida;Servicio de teselas: se reemplaza por mapas de fondo libres (CARTO, OSM, Esri, OpenTopoMap);;;;;0
+Capas base (comunes a los informes 3, 4 y 5);Dashboard_Pronostico basado en impactos.qgz;Google Satellite Hybrid;;;Excluida;Servicio de teselas: se reemplaza por mapas de fondo libres (Esri, OpenStreetMap, OpenTopoMap);;;;;0
 Atlas provincial 14–20 dic 2026;Escenario de Impacto_Claude.qgz;Límites provinciales;;;Excluida;Duplicado de la capa BASE;440.0;;;;5
 Atlas provincial 14–20 dic 2026;Escenario de Impacto_Claude.qgz;Límites cantonales;;;Excluida;Duplicado de la capa BASE;95431.4;;;;4
 Atlas provincial 14–20 dic 2026;Escenario de Impacto_Claude.qgz;Inundaciones;;;Excluida;Duplicado de las áreas prioritarias del Informe 6;656.0;;;;23
@@ -167,4 +167,4 @@ Capas base (comunes a los informes 3, 4 y 5);Escenario de Impacto_Claude.qgz;bas
 Capas base (comunes a los informes 3, 4 y 5);Escenario de Impacto_Claude.qgz;LIMITE_CANTONAL_CONALI_CNE_2022;;;Excluida;Duplicado de la capa BASE;95431.4;;;;4
 Capas base (comunes a los informes 3, 4 y 5);Escenario de Impacto_Claude.qgz;Ríos;;;Excluida;"Insumo de cálculo o capa nacional de gran volumen; no es un resultado final del informe";19428.0;;;;14
 Capas base (comunes a los informes 3, 4 y 5);Escenario de Impacto_Claude.qgz;DEM_ECU;;;Excluida;"Ráster: no se publica (decisión del usuario); el pronóstico 14–20 dic se publica vectorizado";1913841.9;;;;0
-Capas base (comunes a los informes 3, 4 y 5);Escenario de Impacto_Claude.qgz;Google Satellite Hybrid;;;Excluida;Servicio de teselas: se reemplaza por mapas de fondo libres (CARTO, OSM, Esri, OpenTopoMap);;;;;0
+Capas base (comunes a los informes 3, 4 y 5);Escenario de Impacto_Claude.qgz;Google Satellite Hybrid;;;Excluida;Servicio de teselas: se reemplaza por mapas de fondo libres (Esri, OpenStreetMap, OpenTopoMap);;;;;0

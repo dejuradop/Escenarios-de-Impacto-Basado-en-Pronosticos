@@ -540,7 +540,7 @@ window.ATLAS = {
      ""
     ]
    ],
-   "ptitle": "var1_pred",
+   "ptitle": null,
    "search": [],
    "src": "Índice de Precipitación Antecedente (IPA) – 09 dic"
   },
@@ -1916,7 +1916,7 @@ window.ATLAS = {
    "popup": [
     [
      "clase",
-     "Clase de vía",
+     "Clase",
      ""
     ],
     [
@@ -3221,12 +3221,11 @@ window.ATLAS = {
  "credit": "Elaborado por: Diego Jurado – Consultor Independiente",
  "basemaps": [
   {
-   "id": "carto",
-   "name": "Mapa claro (CARTO)",
-   "url": "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
-   "attr": "&copy; OpenStreetMap &copy; CARTO",
-   "sub": "abcd",
-   "max": 19
+   "id": "gris",
+   "name": "Mapa claro (Esri gris)",
+   "url": "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}",
+   "attr": "Mapa base &copy; Esri, HERE, Garmin, &copy; colaboradores de OpenStreetMap",
+   "max": 16
   },
   {
    "id": "osm",

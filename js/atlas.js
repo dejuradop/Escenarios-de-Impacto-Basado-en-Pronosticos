@@ -41,9 +41,9 @@
   // mapas de fondo libres
   const BM = {};
   C.basemaps.forEach(b => {
-    BM[b.id] = L.tileLayer(b.url, { attribution: b.attr, subdomains: b.sub || 'abc', maxZoom: b.max || 19, crossOrigin: true });
+    BM[b.id] = L.tileLayer(b.url, { attribution: b.attr, subdomains: b.sub || 'abc', maxNativeZoom: b.max || 19, maxZoom: 19, crossOrigin: true });
   });
-  let curBM = 'carto';
+  let curBM = C.basemaps[0].id;
   BM[curBM].addTo(map);
 
   // ---------- simbología ----------
@@ -75,12 +75,12 @@
     if (typeof v === 'boolean') return v ? 'Sí' : 'No';
     if (typeof v === 'number') return NF.format(v) + (kind === 'pct' ? ' %' : '');
     const s = String(v);
-    if (s === 'NULL' || s === '—') return null;
+    if (/^(null|none|nan)$/i.test(s.trim()) || s === '—') return null;
     return kind === 'long' ? s : s;
   }
   function popupHTML(key, p) {
     const L_ = C.layers[key];
-    const t = L_.ptitle && p[L_.ptitle] != null ? fmt(p[L_.ptitle]) : L_.title;
+    const t = (L_.ptitle && fmt(p[L_.ptitle])) || L_.title;
     let rows = '';
     for (const [f, lab, kind] of L_.popup) {
       if (f === L_.ptitle) continue;
