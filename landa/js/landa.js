@@ -1,7 +1,7 @@
-/* LANDA · Escenario 22-26 dic 2026. Autor: Diego Jurado - Consultor Independiente */
+/* LANDA · Escenario 22-26 dic 2026. Autor: Diego Jurado - LANDA */
 (function () {
 'use strict';
-const $ = s => document.querySelector(s), V = '?v=2';
+const $ = s => document.querySelector(s), V = '?v=3';
 const n = (x, d = 0) => { x = +x || 0; const s = Math.abs(x).toFixed(d).split('.'); s[0] = s[0].replace(/\B(?=(\d{3})+$)/g, '.'); return (x < 0 && +x.toFixed(d) !== 0 ? '−' : '') + s.join(','); };
 const n1 = x => n(x, 1).replace(',0', '');
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -10,6 +10,7 @@ const pl = (x, s, p) => Math.round(x) === 1 ? s : p;
 const norm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
 const AZ = '#1F62A8', CA = '#9A4A1A', VO = '#1E5531', HO = '#88B058', MO = '#6B3FA0', OC = '#C98A1B', RO = '#C43D2F', AM = '#E0A93B', FU = '#D4215E';
 const PAL = ['#F4F7FA', '#D2E4F3', '#A2C8E5', '#6CA5D6', '#3A7BBF', '#254899', '#6A3D9A', '#A62691', '#D4215E', '#7A0A2D'], PL = ['Menos de 1', '1 a 5', '5 a 10', '10 a 20', '20 a 35', '35 a 50', '50 a 75', '75 a 100', '100 a 150', 'Más de 150'];
+const SP = [null, '#FFF6C2', '#FEB24C', '#F03B20', '#800026'], SL = [null, 'Baja', 'Media', 'Alta', 'Muy alta'];
 const DP = [null, '#D9E9B8', '#9CC765', '#3F8F4F', '#123D24'];
 const DIAS = [['22', 'Martes 22'], ['23', 'Miércoles 23'], ['24', 'Jueves 24'], ['25', 'Viernes 25'], ['26', 'Sábado 26']];
 const MAREA = { Guayas: ['Guayaquil', 4.32, 4.47, 4.57, 4.64, 4.68], 'Manabí': ['Manta', 2.52, 2.63, 2.78, 2.88, 2.92], Esmeraldas: ['Esmeraldas', 3, 3.14, 3.27, 3.37, 3.42], 'El Oro': ['Puerto Bolívar', 2.74, 2.89, 3.02, 3.12, 3.17], 'Santa Elena': ['La Libertad', 2.2, 2.31, 2.43, 2.5, 2.53] };
@@ -34,6 +35,7 @@ const cache = {}, json = f => cache[f] || (cache[f] = fetch('data/' + f + V).the
 const poly = (f, col, op) => () => json(f).then(g => L.geoJSON(g, { pane: 'pol', interactive: false, style: x => ({ stroke: false, fillColor: col[x.properties.v], fillOpacity: op }) }));
 const pop = (lay, h) => lay.bindPopup(h, { maxWidth: 260 });
 const CAPAS = {
+  suelo: poly('suelo.json', SP, .78),
   dias: poly('dias.json', DP, .82), inund: poly('inund.json', [0, '#BCD6EE', '#6FA5D6', AZ], .8), mm: poly('mm.json', [0, '#F1DBBB', '#DDA063', CA], .8), mareal: poly('mareal.json', [0, '#19A7A0'], .85),
   zona: () => Promise.resolve(L.tileLayer('t/{z}/{x}/{y}.png' + V, { pane: 'zona', minZoom: 6, maxNativeZoom: 12, maxZoom: 15, errorTileUrl: 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7', opacity: .85, attribution: '' })),
   rios: () => json('rios.json').then(d => L.layerGroup(d.slice().sort((a, b) => b[2] - a[2]).map(r => pop(L.circleMarker([r[1], r[0]], { renderer: canv.pt, radius: r[2] ? 5.5 : 7, color: '#fff', weight: 1.5, fillColor: r[2] ? '#F2A33A' : FU, fillOpacity: 1 }), `<b>${esc(r[3] || 'Río o estero sin nombre en el reporte')}</b><br>${r[2] ? 'Con tendencia a subir' : 'Desbordado'}<br>${esc(r[5])}, ${esc(r[4])}<br>SitRep 160. Punto aproximado, en la parroquia.`)))),
@@ -77,6 +79,17 @@ const TEMAS = {
         '<h3>Lluvia de cada día (mm en 24 horas)</h3><div class="barras">' + s.ll.map((v, i) => `<div><b>${n(v)}</b><u style="height:${v / mx * 78}px"></u>${DIAS[i][1].replace('Miércoles', 'Miér.').replace('Martes', 'Mar.').replace('Jueves', 'Jue.').replace('Viernes', 'Vie.').replace('Sábado', 'Sáb.')}</div>`).join('') + '</div>' +
         '<h3>Cantones con más días de lluvia fuerte</h3>' + (barras(['dias_lluvia'], ['#3F8F4F'], .4, n1) || '<p>Ningún cantón de este ámbito suma lluvia fuerte en estos días.</p>') +
         (M ? `<h3>Marea y oleaje</h3><table><thead><tr><th>Día</th><th>Pleamar más alta en ${M[0]}</th><th>Ola máxima en costa abierta*</th></tr></thead><tbody>${DIAS.map((d, i) => `<tr${i > 1 && i < 4 ? ' class="on"' : ''}><td>${d[1]}${i ? ' · aguaje' : ''}</td><td>${n(M[i + 1], 2)} m</td><td>${ola[i]} m</td></tr>`).join('')}</tbody></table><p class="cl">*Oleaje de referencia frente a Manta.</p>` : '');
+    } },
+  suelo: { n: 'Suelo', q: '¿Dónde puede estar saturado el suelo?', col: '#F03B20', capas: ['suelo'], nota: 'Es el índice de precipitación antecedente (API) del 21 de diciembre, de 1 a 4. Se calcula con la lluvia de los días anteriores. Muestra dónde es más probable que el suelo esté saturado; no es una medición en el terreno ni un porcentaje. No incluye la lluvia del 22. El escenario usa el valor más alto entre el 20 y el 21.',
+    panel(R, s) {
+      const m = s.sa + s.sx, J = R.filter(r => r.api >= 2 && r.dias_lluvia >= 1).sort((a, b) => b.dias_lluvia - a.dias_lluvia || b.api - a.api).slice(0, 5).map(r => r.c);
+      let h = kp([[n(m), 'km² con posible saturación alta o muy alta'], [n(s.sm), 'km² con posible saturación media'], S.c ? [n(s.api, 1), 'valor medio del índice, de 1 a 4'] : [n(R.filter(r => r.sa + r.sx >= 10).length), 'cantones con zonas en alta o muy alta']]);
+      const b = barras(['sx', 'sa'], ['#800026', '#F03B20'], .99); if (b) h += '<h3>Más área con el suelo muy húmedo (km²)</h3>' + clave([['#800026', 'Muy alta'], ['#F03B20', 'Alta']]) + b;
+      h += '<h3>Qué dice el mapa</h3><p>Un suelo saturado casi no absorbe más agua. Ahí, una lluvia menor puede causar inundación o deslizamiento.</p>';
+      if (S.c) h += `<p>Posible saturación en ${esc(R[0].c)}, en promedio: <b>${SL[Math.max(1, Math.min(4, Math.round(s.api)))].toLowerCase()}</b>.</p>`;
+      else h += m >= 1 ? `<p>Las zonas más húmedas están en <b>${esc(y(R.filter(r => r.sa + r.sx > 0).sort((a, b) => b.sa + b.sx - a.sa - a.sx).slice(0, 3).map(r => r.c)))}</b>.</p>` : `<p>No hay zonas en alta o muy alta ${don()}.</p>`;
+      if (J.length) h += S.c ? '<p>Además, aquí se espera lluvia fuerte del 22 al 26.</p>' : `<p><b>Suelo húmedo y lluvia fuerte coinciden</b> en ${esc(y(J))}.</p>`;
+      return h;
     } },
   inund: { n: 'Inundaciones', q: '¿Dónde puede inundarse?', col: AZ, capas: ['inund', 'mareal', 'rios'], nota: 'La prioridad ordena el seguimiento; no confirma que un sitio se vaya a inundar. Fuentes: modelos de lluvia, SitRep 160 y base de eventos SNGR, INOCAR, NOAA y susceptibilidad a inundaciones.',
     panel(R, s) {
@@ -123,6 +136,7 @@ const f = (c, t, k = '') => `<div class="f"><u class="${k}" style="${k === 'r' ?
 const g = (k, t, b) => `<div class="g"><label><input type="checkbox" data-k="${k}"${S.off[k] ? '' : ' checked'}>${t}</label>${S.off[k] ? '' : b}</div>`;
 const ZL = f(AZ, 'Zona de inundación') + f(CA, 'Zona de deslizamiento') + f('#50326E', 'Ambas') + f(FU, 'Quebradas al pie de ladera');
 const LEY = {
+  suelo: () => g('suelo', 'Posible saturación del suelo', [4, 3, 2, 1].map(i => f(SP[i], SL[i])).join('')),
   lluvia: () => S.dia === 'dias' ? '<h4>Días con lluvia fuerte</h4>' + [1, 2, 3, 4].map(i => f(DP[i], i + pl(i, ' día', ' días'))).join('') : '<h4>Lluvia en 24 horas (mm)</h4>' + PL.map((t, i) => f(PAL[i], t)).slice(0, 7).join(''),
   inund: () => g('inund', 'Prioridad', f(AZ, 'Alta') + f('#6FA5D6', 'Media') + f('#BCD6EE', 'Preventiva')) + g('mareal', 'Zona baja con aguaje', f('#19A7A0', 'Influencia de la marea')) + g('rios', 'Ríos y esteros', f(FU, 'Desbordado', 'p') + f('#F2A33A', 'Tendencia a subir', 'p')),
   mm: () => g('mm', 'Prioridad', f(CA, 'Alta') + f('#DDA063', 'Media') + f('#F1DBBB', 'Preventiva')),
@@ -134,7 +148,7 @@ let leyA = !matchMedia('(max-width:860px)').matches;
 function leyenda() { $('#ley').innerHTML = `<details${leyA ? ' open' : ''}><summary>Leyenda y capas</summary>${LEY[S.t]()}</details>`; $('#ley details').addEventListener('toggle', e => { leyA = e.target.open; }); }
 function panel() {
   const T = TEMAS[S.t], R = filas(), P = $('#panel'); P.style.setProperty('--a', T.col);
-  P.innerHTML = `<h2>${T.q}</h2><p class="lugar"><span>${esc(lugar())}${S.c ? ', ' + esc(R[0].p) : ''}</span>${S.c ? `<button type="button" data-v="p">Ver ${esc(R[0].p)}</button>` : ''}${S.p || S.c ? '<button type="button" data-v="e">Ver todo el país</button>' : ''}</p>` + (S.c === '1322' ? '<div class="di"><p><b>Atención especial.</b> San Vicente registra 27 personas fallecidas en diciembre (SNGR). Sus quebradas crecen con menos lluvia que la que aquí se llama fuerte.</p></div>' : '') + T.panel(R, suma(R)) + `<p class="nota">${T.nota}<br>Elaborado por: Diego Jurado - Consultor Independiente · LANDA.</p>`; P.scrollTop = 0;
+  P.innerHTML = `<h2>${T.q}</h2><p class="lugar"><span>${esc(lugar())}${S.c ? ', ' + esc(R[0].p) : ''}</span>${S.c ? `<button type="button" data-v="p">Ver ${esc(R[0].p)}</button>` : ''}${S.p || S.c ? '<button type="button" data-v="e">Ver todo el país</button>' : ''}</p>` + (S.c === '1322' ? '<div class="di"><p><b>Atención especial.</b> San Vicente registra 27 personas fallecidas en diciembre (SNGR). Sus quebradas crecen con menos lluvia que la que aquí se llama fuerte.</p></div>' : '') + T.panel(R, suma(R)) + `<p class="nota">${T.nota}<br>Elaborado por: Diego Jurado - LANDA</p>`; P.scrollTop = 0;
 }
 function nav() { $('#temas').innerHTML = Object.entries(TEMAS).map(([k, t]) => `<button type="button" role="tab" data-t="${k}" aria-selected="${k === S.t}">${t.n}</button>`).join(''); const b = $('#temas [aria-selected=true]'), c = $('#temas'); if (b && c.scrollWidth > c.clientWidth) c.scrollLeft = b.offsetLeft - 40; }
 function dias() { const d = $('#dias'); d.hidden = S.t !== 'lluvia'; d.innerHTML = `<button type="button" data-d="dias" aria-pressed="${S.dia === 'dias'}">Los 5 días</button>` + DIAS.map(([k, t]) => `<button type="button" data-d="${k}" aria-pressed="${S.dia === k}">${t}</button>`).join(''); }
@@ -146,7 +160,7 @@ function marca(z) {
 function url() { history.replaceState(null, '', '#' + [S.t, S.c || encodeURIComponent(S.p)].filter(Boolean).join('/')); }
 function todo(z) { map.invalidateSize({ pan: false }); nav(); dias(); leyenda(); panel(); marca(z); pinta(); url(); $('#prov').value = S.p; }
 function canton(cc, z) { const r = CAN.features.find(q => q.properties.cc === cc).properties; S.c = cc; S.p = r.p; todo(z); }
-const VALOR = { lluvia: r => S.dia === 'dias' ? `${n1(r.dias_lluvia)} días con lluvia fuerte` : `${n(r.ll[+S.dia - 22])} mm el ${S.dia} de diciembre`, inund: r => `${n(r.km2_inund_alta)} km² en prioridad alta`, mm: r => `${n(r.km2_mm_alta)} km² en prioridad alta`, pob: r => `${n(r.expuestas)} personas expuestas`, serv: r => `${n(r.sz + r.sq)} servicios expuestos`, acc: r => `${n(r.pob_ais)} personas podrían quedar aisladas` };
+const VALOR = { suelo: r => `Posible saturación del suelo: ${SL[Math.max(1, Math.min(4, Math.round(r.api)))].toLowerCase()}`, lluvia: r => S.dia === 'dias' ? `${n1(r.dias_lluvia)} días con lluvia fuerte` : `${n(r.ll[+S.dia - 22])} mm el ${S.dia} de diciembre`, inund: r => `${n(r.km2_inund_alta)} km² en prioridad alta`, mm: r => `${n(r.km2_mm_alta)} km² en prioridad alta`, pob: r => `${n(r.expuestas)} personas expuestas`, serv: r => `${n(r.sz + r.sq)} servicios expuestos`, acc: r => `${n(r.pob_ais)} personas podrían quedar aisladas` };
 
 Promise.all([json('cantones.json'), json('provincias.json'), json('fuera.json')]).then(([c, p, fu]) => {
   CAN = c; PRO = p; CAN.features.forEach(q => { const r = q.properties; r.sz = TS.reduce((a, t) => a + r[t[4] + '_z'], 0); r.sq = TS.reduce((a, t) => a + r[t[4] + '_q'], 0); });
@@ -171,7 +185,7 @@ $('#ley').addEventListener('change', e => { const k = e.target.dataset.k; if (k)
 $('#ley').addEventListener('click', async e => { const b = e.target.closest('[data-s]'); if (!b) return; const i = +b.dataset.s; S.st[i] = !S.st[i]; leyenda(); const l = await get('serv'); S.st[i] ? l.addLayer(l.partes[i]) : l.removeLayer(l.partes[i]); });
 $('#acerca-b').addEventListener('click', () => $('#acerca').showModal()); $('#acerca').addEventListener('click', e => { if (e.target === e.currentTarget) e.currentTarget.close(); });
 $('#csv').addEventListener('click', () => {
-  const H = [['p', 'Provincia'], ['c', 'Cantón'], ['cc', 'Código'], ['dias_lluvia', 'Días con lluvia fuerte'], ['lluvia_5d_mm', 'Lluvia 5 días (mm)'], ['km2_inund_alta', 'Inundación, prioridad alta (km2)'], ['km2_mm_alta', 'Movimientos en masa, prioridad alta (km2)'], ['expuestas', 'Personas expuestas'], ['exp_inund', 'En zona de inundación'], ['exp_mm', 'En zona de deslizamiento'], ['exp_queb', 'Junto a quebradas'], ['ninos_0_14', 'Menores de 15'], ['mayores_65', '65 o más'], ['discapacidad', 'Con discapacidad'], ['hogares_rep_mujer', 'Hogares con representante mujer'], ['hosp_z', 'Hospitales en zona'], ['salud_z', 'Centros de salud en zona'], ['educ_z', 'Unidades educativas en zona'], ['puentes_z', 'Puentes en zona'], ['subest_z', 'Subestaciones en zona'], ['agua_z', 'Agua y saneamiento en zona'], ['via_km_z', 'Vía estatal en zona (km)'], ['com_ais', 'Comunidades que podrían quedar aisladas'], ['pob_ais', 'Personas en esas comunidades'], ['pob_larga', 'Personas con ruta mucho más larga']];
+  const H = [['p', 'Provincia'], ['c', 'Cantón'], ['cc', 'Código'], ['dias_lluvia', 'Días con lluvia fuerte'], ['lluvia_5d_mm', 'Lluvia 5 días (mm)'], ['api', 'Índice de humedad del suelo, API 21 dic (1 a 4)'], ['sa', 'Posible saturación alta (km2)'], ['sx', 'Posible saturación muy alta (km2)'], ['km2_inund_alta', 'Inundación, prioridad alta (km2)'], ['km2_mm_alta', 'Movimientos en masa, prioridad alta (km2)'], ['expuestas', 'Personas expuestas'], ['exp_inund', 'En zona de inundación'], ['exp_mm', 'En zona de deslizamiento'], ['exp_queb', 'Junto a quebradas'], ['ninos_0_14', 'Menores de 15'], ['mayores_65', '65 o más'], ['discapacidad', 'Con discapacidad'], ['hogares_rep_mujer', 'Hogares con representante mujer'], ['hosp_z', 'Hospitales en zona'], ['salud_z', 'Centros de salud en zona'], ['educ_z', 'Unidades educativas en zona'], ['puentes_z', 'Puentes en zona'], ['subest_z', 'Subestaciones en zona'], ['agua_z', 'Agua y saneamiento en zona'], ['via_km_z', 'Vía estatal en zona (km)'], ['com_ais', 'Comunidades que podrían quedar aisladas'], ['pob_ais', 'Personas en esas comunidades'], ['pob_larga', 'Personas con ruta mucho más larga']];
   const t = '\ufeff' + H.map(h => h[1]).join(';') + '\n' + CAN.features.map(q => q.properties).sort((a, b) => a.p.localeCompare(b.p, 'es') || a.c.localeCompare(b.c, 'es')).map(r => H.map(h => typeof r[h[0]] === 'number' ? String(r[h[0]]).replace('.', ',') : h[0] === 'cc' && /^X/.test(r.cc) ? '' : r[h[0]]).join(';')).join('\n');
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([t], { type: 'text/csv;charset=utf-8' })); a.download = 'LANDA_datos_por_canton_22_26dic2026.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
 });

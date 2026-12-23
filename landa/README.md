@@ -1,6 +1,6 @@
 # LANDA · Escenario de lluvias, 22 al 26 de diciembre de 2026
 
-Tablero web con seis temas: lluvia, inundaciones, deslizamientos, población, servicios y acceso.
+Tablero web con siete temas: lluvia, suelo, inundaciones, deslizamientos, población, servicios y acceso.
 Se puede ver todo el país, una provincia o un cantón. Datos al 22 de diciembre de 2026.
 
 - `index.html`, `css/`, `js/`: el tablero (Leaflet, sin otras dependencias).
@@ -11,4 +11,4 @@ Los enlaces guardan la vista. Ejemplo: `#pob/1322` abre población en San Vicent
 
 La prioridad ordena el seguimiento; no confirma que algo vaya a pasar en un sitio. Expuesto no es afectado. El acceso es un modelo.
 
-Elaborado por: Diego Jurado - Consultor Independiente · LANDA
+Elaborado por: Diego Jurado - LANDA

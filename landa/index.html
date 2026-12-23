@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<link rel="stylesheet" href="css/landa.css?v=2">
+<link rel="stylesheet" href="css/landa.css?v=3">
 </head>
 <body>
 <header class="cab">
@@ -42,6 +42,8 @@
   <p>Este tablero junta el pronóstico de lluvia con el estado del suelo, los ríos, los eventos recientes y los mapas de susceptibilidad. Señala dónde conviene poner atención. No confirma que algo vaya a pasar en un sitio.</p>
   <h3>Lluvia</h3>
   <p>Se compararon seis modelos (GFS, ECMWF, ICON, GEM, UKMO y ARPEGE), dos grupos de escenarios (GEFS y ECMWF ENS) y el pronóstico de Ambiand. Lluvia fuerte es 20 mm o más en 24 horas, de 07:00 a 07:00, en la mayoría de las fuentes. Ambiand da máximos, por eso cuenta desde 40 mm.</p>
+  <h3>Saturación del suelo</h3>
+  <p>Se usa el índice de precipitación antecedente (API) del 21 de diciembre. Resume la lluvia de los días anteriores en una escala de 1 a 4. Un valor alto indica que es más probable que el suelo esté saturado. No es una medición en el terreno.</p>
   <h3>Prioridad alta</h3>
   <p>En laderas: terreno propenso, lluvia fuerte prevista, suelo húmedo y eventos recientes cerca. En inundaciones: terreno propenso, lluvia fuerte y al menos dos señales más, como suelo húmedo, eventos cercanos, agua vista por satélite o un río desbordado.</p>
   <h3>Quebradas al pie de ladera</h3>
@@ -52,12 +54,11 @@
   <p>Es un modelo de la red vial. Supone que se inundan las vías bajas y que se corta el paso en laderas muy inestables. No es un reporte de vías cerradas.</p>
   <h3>Fuentes</h3>
   <p>SNGR (SitRep 160 y base de eventos al 21 de diciembre), INOCAR, INAMHI, INEC, MSP, MINEDEC, MIT, ECU 911, ARCONEL, CONALI, NOAA, ECMWF, DWD, Met Office, Météo-France (vía Open-Meteo), Servicio Meteorológico de Canadá, Ambiand y OpenStreetMap.</p>
-  <h3>Descargas y otros atlas</h3>
+  <h3>Descarga</h3>
   <p><button type="button" class="bt" id="csv">Descargar datos por cantón (CSV)</button></p>
-  <p><a href="../">Atlas de los informes 1 a 8 (9 al 16 de diciembre)</a></p>
-  <p class="cred">Elaborado por: Diego Jurado - Consultor Independiente · LANDA</p>
+  <p class="cred">Elaborado por: Diego Jurado - LANDA</p>
 </dialog>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<script src="js/landa.js?v=2"></script>
+<script src="js/landa.js?v=3"></script>
 </body>
 </html>
