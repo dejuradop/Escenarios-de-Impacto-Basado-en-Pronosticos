@@ -1,4 +1,6 @@
-# LANDA · Escenario de lluvias, 22 al 26 de diciembre de 2026
+# Escenario de Impacto Basado en Pronósticos - ENOS 2026
+
+LANDA · Ecuador, 22 al 26 de diciembre de 2026
 
 Tablero web con siete temas: lluvia, suelo, inundaciones, deslizamientos, población, servicios y acceso.
 Se puede ver todo el país, una provincia o un cantón. Datos al 22 de diciembre de 2026.
