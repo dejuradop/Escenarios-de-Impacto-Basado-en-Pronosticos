@@ -1,7 +1,7 @@
 /* LANDA · Escenario 22-26 dic 2026. Autor: Diego Jurado - Consultor Independiente */
 (function () {
 'use strict';
-const $ = s => document.querySelector(s), V = '?v=1';
+const $ = s => document.querySelector(s), V = '?v=2';
 const n = (x, d = 0) => { x = +x || 0; const s = Math.abs(x).toFixed(d).split('.'); s[0] = s[0].replace(/\B(?=(\d{3})+$)/g, '.'); return (x < 0 && +x.toFixed(d) !== 0 ? '−' : '') + s.join(','); };
 const n1 = x => n(x, 1).replace(',0', '');
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -141,7 +141,7 @@ function dias() { const d = $('#dias'); d.hidden = S.t !== 'lluvia'; d.innerHTML
 function marca(z) {
   sel.clearLayers(); const F = S.c ? CAN.features.find(q => q.properties.cc === S.c) : S.p ? PRO.features.find(q => q.properties.p === S.p) : null;
   if (F) L.geoJSON(F, { pane: 'sel', interactive: false, style: { color: '#123D24', weight: 3, fill: false } }).addTo(sel);
-  if (z) map.fitBounds(F ? L.geoJSON(F).getBounds() : EXT, { padding: [26, 26], maxZoom: 12 });
+  if (z) map.fitBounds(F ? L.geoJSON(F).getBounds() : EXT, { padding: [26, 26], maxZoom: 12, animate: false });
 }
 function url() { history.replaceState(null, '', '#' + [S.t, S.c || encodeURIComponent(S.p)].filter(Boolean).join('/')); }
 function todo(z) { map.invalidateSize({ pan: false }); nav(); dias(); leyenda(); panel(); marca(z); pinta(); url(); $('#prov').value = S.p; }
