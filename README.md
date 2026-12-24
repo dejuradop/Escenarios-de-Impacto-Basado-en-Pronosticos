@@ -6,7 +6,7 @@ Tableros web sobre lluvias, inundaciones y movimientos en masa en Ecuador.
 
 | Tablero | Período | Enlace |
 |---|---|---|
-| **Escenario de Impacto Basado en Pronósticos - ENOS 2026 (LANDA)** | 22 al 26 de diciembre de 2026 | **[Abrir tablero](https://dejuradop.github.io/Escenarios-de-Impacto-Basado-en-Pronosticos/landa/)** |
+| **Escenario de Impacto Basado en Pronósticos - ENOS 2026 (LANDA)** | 24 al 28 de diciembre de 2026 | **[Abrir tablero](https://dejuradop.github.io/Escenarios-de-Impacto-Basado-en-Pronosticos/landa/)** |
 | Atlas Territorial Interactivo, informes 1 a 8 | 9 al 16 de diciembre de 2026 | **[Abrir atlas](https://dejuradop.github.io/Escenarios-de-Impacto-Basado-en-Pronosticos/)** |
 
 Enlaces completos:

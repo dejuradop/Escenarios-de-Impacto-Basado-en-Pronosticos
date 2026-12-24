@@ -4,21 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Escenario de Impacto Basado en Pronósticos - ENOS 2026 · LANDA</title>
-<meta name="description" content="Dónde puede llover fuerte, inundarse o deslizarse en Ecuador del 22 al 26 de diciembre de 2026, y qué población, servicios y comunidades están en la zona.">
+<meta name="description" content="Dónde puede llover fuerte, inundarse o deslizarse en Ecuador del 24 al 28 de diciembre de 2026, y qué población, servicios y comunidades están en la zona.">
 <meta name="theme-color" content="#123D24">
 <link rel="icon" href="img/landa.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<link rel="stylesheet" href="css/landa.css?v=5">
+<link rel="stylesheet" href="css/landa.css?v=6">
 </head>
 <body>
 <header class="cab">
   <img src="img/landa.png" alt="Landa, by Diego Jurado" width="64" height="64">
   <div class="cab-t">
     <h1>Escenario de Impacto Basado en Pronósticos - ENOS 2026</h1>
-    <p>Ecuador, 22 al 26 de diciembre de 2026 <span class="corte">Datos al 22 de diciembre</span></p>
+    <p>Ecuador, 24 al 28 de diciembre de 2026 <span class="corte">Datos al 24 de diciembre</span></p>
   </div>
   <div class="cab-f">
     <label class="campo"><span>Provincia</span><select id="prov"><option value="">Todo el Ecuador continental</option></select></label>
@@ -57,9 +57,13 @@
   <h2>Cómo se hizo</h2>
   <p>Este tablero junta el pronóstico de lluvia con el estado del suelo, los ríos, los eventos recientes y los mapas de susceptibilidad. Señala dónde conviene poner atención. No confirma que algo vaya a pasar en un sitio.</p>
   <h3>Lluvia</h3>
-  <p>Se compararon seis modelos (GFS, ECMWF, ICON, GEM, UKMO y ARPEGE), dos grupos de escenarios (GEFS y ECMWF ENS) y el pronóstico de Ambiand. Lluvia fuerte es 20 mm o más en 24 horas, de 07:00 a 07:00, en la mayoría de las fuentes. Ambiand da máximos, por eso cuenta desde 40 mm.</p>
+  <p>Se compararon seis modelos (GFS, ECMWF, ICON, GEM, UKMO y ARPEGE), dos grupos de escenarios (GEFS y ECMWF ENS) y el pronóstico de Ambiand. Lluvia fuerte es 20 mm o más en 24 horas, de 07:00 a 07:00, en la mayoría de las fuentes. Ambiand da máximos, por eso cuenta desde 40 mm. ClimaTTic, forECast y DataLab Ec se usaron solo para comparar: parten de ECMWF y GFS, que ya están contados.</p>
+  <h3>¿Acertó el escenario anterior?</h3>
+  <p>El 23 de diciembre, el 64 % del área con 20 mm o más estuvo dentro de la zona de lluvia fuerte prevista. En El Oro llovió mucho más de lo previsto: Huaquillas, Arenillas y Machala tuvieron 50 mm o más, en promedio. Esta versión ya marca El Oro.</p>
+  <h3>Marea</h3>
+  <p>Se comparó la tabla del INOCAR con nueve mareógrafos. Siguió la tabla en San Lorenzo, Esmeraldas, Manta, La Libertad y Puerto Bolívar, con diferencias de 0,1 m o menos. En Guayaquil y Puná subió entre 0,2 y 0,3 m más, y el escenario ya lo suma. En Bahía de Caráquez y Puerto López marcó menos.</p>
   <h3>Saturación del suelo</h3>
-  <p>Se usa el índice de precipitación antecedente (API) del 21 de diciembre. Resume la lluvia de los días anteriores en una escala de 1 a 4. Un valor alto indica que es más probable que el suelo esté saturado. No es una medición en el terreno.</p>
+  <p>Se usa el índice de precipitación antecedente (API) del 23 de diciembre. Resume la lluvia de los días anteriores en una escala de 1 a 4. Un valor alto indica que es más probable que el suelo esté saturado. No es una medición en el terreno.</p>
   <h3>Prioridad alta</h3>
   <p>En laderas: terreno propenso, lluvia fuerte prevista, suelo húmedo y eventos recientes cerca. En inundaciones: terreno propenso, lluvia fuerte y al menos dos señales más, como suelo húmedo, eventos cercanos, agua vista por satélite o un río desbordado.</p>
   <h3>Quebradas al pie de ladera</h3>
@@ -68,13 +72,15 @@
   <p>La población es una estimación con el Censo 2022. Expuesto quiere decir que está dentro de la zona, no que esté afectado o dañado.</p>
   <h3>Acceso</h3>
   <p>Es un modelo de la red vial. Supone que se inundan las vías bajas y que se corta el paso en laderas muy inestables. No es un reporte de vías cerradas.</p>
+  <h3>Asistencia humanitaria</h3>
+  <p>Sigue los Informes 7 y 8. Cuenta a quienes viven donde el satélite ya vio agua o en laderas muy inestables, y a quienes viven en casas precarias en el resto de la zona. De ellos, 9,7 % necesitaría alojamiento temporal, según el Plan de Acción Nacional. Los estándares de agua y saneamiento son del Manual Esfera.</p>
   <h3>Fuentes</h3>
-  <p>SNGR (SitRep 160 y base de eventos al 21 de diciembre), INOCAR, INAMHI, INEC, MSP, MINEDEC, MIT, ECU 911, ARCONEL, CONALI, NOAA, ECMWF, DWD, Met Office, Météo-France (vía Open-Meteo), Servicio Meteorológico de Canadá, Ambiand y OpenStreetMap.</p>
+  <p>SNGR (SitRep 163 y base de eventos al 21 de diciembre), INOCAR, INAMHI, INEC, MSP, MINEDEC, MIT, ECU 911, ARCONEL, CONALI, NOAA, red IOC-UNESCO de mareógrafos, ECMWF, DWD, Met Office, Météo-France (vía Open-Meteo), Servicio Meteorológico de Canadá, Ambiand y OpenStreetMap.</p>
   <h3>Descarga</h3>
   <p><button type="button" class="bt" id="csv">Descargar datos por cantón (CSV)</button></p>
   <p class="cred">Elaborado por: Diego Jurado - LANDA</p>
 </dialog>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<script src="js/landa.js?v=6"></script>
+<script src="js/landa.js?v=7"></script>
 </body>
 </html>

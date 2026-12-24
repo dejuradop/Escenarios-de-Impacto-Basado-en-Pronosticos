@@ -1,9 +1,9 @@
 # Escenario de Impacto Basado en Pronósticos - ENOS 2026
 
-LANDA · Ecuador, 22 al 26 de diciembre de 2026
+LANDA · Ecuador, 24 al 28 de diciembre de 2026
 
-Tablero web con siete temas: lluvia, suelo, inundaciones, deslizamientos, población, servicios y acceso.
-Se puede ver todo el país, una provincia o un cantón. Datos al 22 de diciembre de 2026.
+Tablero web con ocho temas: lluvia, suelo, inundaciones, deslizamientos, población, servicios, acceso y asistencia humanitaria.
+Se puede ver todo el país, una provincia o un cantón. Datos al 24 de diciembre de 2026.
 
 - `index.html`, `css/`, `js/`: el tablero (Leaflet, sin otras dependencias).
 - `data/`: capas livianas en GeoJSON y JSON. `cantones.json` tiene la tabla por cantón.
