@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<link rel="stylesheet" href="css/landa.css?v=4">
+<link rel="stylesheet" href="css/landa.css?v=5">
 </head>
 <body>
 <header class="cab">
@@ -26,7 +26,13 @@
     <button id="acerca-b" type="button" class="bt">Cómo se hizo</button>
   </div>
 </header>
-<nav class="temas" id="temas" role="tablist" aria-label="Temas"></nav>
+<div class="barra">
+  <nav class="temas" id="temas" role="tablist" aria-label="Temas"></nav>
+  <button id="cafe-b" type="button" class="cafe-b" aria-label="Invíteme un café" title="Invíteme un café">
+    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z" fill="currentColor"/><path d="M16 11h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3.5c-1 1.2 1 2 0 3.2M12 3.5c-1 1.2 1 2 0 3.2"/></svg>
+    <span>Invíteme un café</span>
+  </button>
+</div>
 <main>
   <section class="mapa-c" aria-label="Mapa">
     <div id="mapa"></div>
@@ -36,6 +42,16 @@
   </section>
   <aside class="panel" id="panel" aria-live="polite"></aside>
 </main>
+<dialog id="cafe" aria-labelledby="cafe-t">
+  <form method="dialog"><button class="cerrar" aria-label="Cerrar">×</button></form>
+  <h2 id="cafe-t">Invíteme un café</h2>
+  <p>Este tablero es gratis y lo hago con mucho gusto. Si le fue útil, un café me anima a seguir publicando.</p>
+  <img src="img/cafe-qr.png" alt="Código QR de Deuna para transferir a Diego Jurado" width="240" height="240">
+  <p class="cafe-n">Diego Jurado - LANDA</p>
+  <p>Escanee el código con la app Deuna. El monto es el que usted quiera.</p>
+  <a class="bt bt-d" href="https://pagar.deuna.app/H92p/person?id=v1e_ADH61KI9FFEUD6XZ" target="_blank" rel="noopener">Abrir en Deuna desde el celular</a>
+  <p class="cafe-o">Es un aporte voluntario para el autor, no una colecta para personas damnificadas. ¡Gracias!</p>
+</dialog>
 <dialog id="acerca">
   <form method="dialog"><button class="cerrar" aria-label="Cerrar">×</button></form>
   <h2>Cómo se hizo</h2>
@@ -59,6 +75,6 @@
   <p class="cred">Elaborado por: Diego Jurado - LANDA</p>
 </dialog>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<script src="js/landa.js?v=5"></script>
+<script src="js/landa.js?v=6"></script>
 </body>
 </html>
