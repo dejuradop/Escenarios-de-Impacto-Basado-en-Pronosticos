@@ -15,4 +15,4 @@ La prioridad ordena el seguimiento; no confirma que algo vaya a pasar en un siti
 
 Elaborado por: Diego Jurado - LANDA
 
-Actualización del 26 de diciembre, noche: lluvia medida en 173 estaciones (visor del INAMHI, `data/estaciones.json`) y máximos de Ambiand (`data/amb_28.json` a `amb_30.json`).
+Actualización del 26 de diciembre, noche: Ambiand se suma al conjunto de modelos, lluvia medida en 173 estaciones (visor del INAMHI, `data/estaciones.json`) y trazado de los ríos desbordados y en ascenso (`data/rios_linea.json`).

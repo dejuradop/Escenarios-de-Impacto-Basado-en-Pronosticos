@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<link rel="stylesheet" href="css/landa.css?v=8">
+<link rel="stylesheet" href="css/landa.css?v=9">
 </head>
 <body>
 <header class="cab">
@@ -57,8 +57,7 @@
   <h2>Cómo se hizo</h2>
   <p>Este tablero junta el pronóstico de lluvia con el estado del suelo, los ríos, los eventos recientes y los mapas de susceptibilidad. Señala dónde conviene poner atención. No confirma que algo vaya a pasar en un sitio.</p>
   <h3>Lluvia</h3>
-  <p>Se compararon seis modelos (GFS, ECMWF, ICON, GEM, UKMO y ARPEGE) y dos grupos de escenarios (GEFS y ECMWF ENS), con la corrida del 26 de diciembre a las 07:00. Lluvia fuerte es 20 mm o más en 24 horas, de 07:00 a 07:00, en al menos la mitad de los modelos. ARPEGE llega hasta el 29.</p>
-  <p>Ambiand se muestra aparte, porque da máximos y su mapa se tomó de una imagen. Casi toda el área donde da 40 mm o más (94 %) ya estaba dentro de la zona de lluvia fuerte del escenario. Lo que queda fuera está sobre todo en Quito, Eloy Alfaro, Rioverde y San Lorenzo. Ambiand no cambia las cifras de personas expuestas.</p>
+  <p>Se compararon seis modelos (GFS, ECMWF, ICON, GEM, UKMO y ARPEGE) y dos grupos de escenarios (GEFS y ECMWF ENS), con la corrida del 26 de diciembre a las 07:00. A ellos se suma Ambiand como una fuente más. Lluvia fuerte es 20 mm o más en 24 horas, de 07:00 a 07:00, en al menos la mitad de las fuentes. Ambiand da máximos, por eso cuenta desde 40 mm. ARPEGE llega hasta el 29 y Ambiand hasta el 30.</p>
   <h3>Lluvia caída y pronóstico</h3>
   <p>En la costa de Esmeraldas llovió más de lo previsto el 24 y 25 de diciembre. En la estación San Mateo cayeron 140,6 mm, de 07:00 del 24 a 07:00 del 26; los modelos daban entre 17 y 58. El primer reporte del INAMHI, usado antes aquí, decía 88,4 mm; el visor de estaciones ya muestra más. La versión anterior, del 24 al 28, no la marcó en prioridad alta por esa razón. Por eso esta versión agrega una regla: donde el suelo está casi saturado, la prioridad sube al menos a media, aunque se espere poca lluvia.</p>
   <p>Los círculos son 173 estaciones del visor del INAMHI con los dos días completos (al menos 22 de 24 horas por día). Unas son del INAMHI y otras de CELEC, EPMAPS, universidades y otras entidades. Son datos automáticos sin revisión final. Se dejó fuera Chunchi, porque su sensor da saltos dudosos, y Tabiazo, en Esmeraldas, porque le faltan horas.</p>
@@ -69,8 +68,10 @@
   <p>Se usa el índice de precipitación antecedente (API) del 25 de diciembre. Resume la lluvia de los días anteriores en una escala de 1 a 4. Un valor alto indica que es más probable que el suelo esté saturado. No es una medición en el terreno.</p>
   <h3>Prioridad alta</h3>
   <p>En laderas: terreno propenso, lluvia fuerte prevista, suelo húmedo y eventos recientes cerca. En inundaciones: terreno propenso, lluvia fuerte y al menos dos señales más, como suelo húmedo, eventos cercanos, agua vista por satélite o un río desbordado.</p>
+  <h3>Zona de la orden de evacuación en Esmeraldas</h3>
+  <p>La Resolución 012-COE-P-ESM-2026 ordena salir de zonas de riesgo alto y muy alto, áreas inundables y riberas de ríos, pero no publica un mapa. Aquí se estima con cuatro partes: laderas con susceptibilidad alta o muy alta a deslizamientos; zonas con susceptibilidad alta a inundación; 100 m a cada lado de los ríos con nombre; y quebradas al pie de ladera con suelo saturado, que se suman aparte. La población viene del Censo 2022, por manzana en zonas urbanas y repartida por área en zonas rurales. De los 40 eventos ubicados del 25 de diciembre, 36 están en la zona o a 100 m o menos. No reemplaza lo que diga cada COE cantonal.</p>
   <h3>Situación actual</h3>
-  <p>Junta el SitRep 167 de la SNGR (26 de diciembre, 10:48), reportes oficiales y prensa nacional. Los eventos de Esmeraldas se ubicaron por barrio o sector. El derrame de crudo sigue la versión del Ministerio de Ambiente y Energía.</p>
+  <p>Los ríos se dibujan dentro del cantón que los reporta, con trazados del IGM y de OpenStreetMap. No todo el tramo está desbordado. Los que quedan como punto no tienen trazado conocido. Junta el SitRep 167 de la SNGR (26 de diciembre, 10:48), reportes oficiales y prensa nacional. Los eventos de Esmeraldas se ubicaron por barrio o sector. El derrame de crudo sigue la versión del Ministerio de Ambiente y Energía.</p>
   <h3>Quebradas al pie de ladera</h3>
   <p>Los mapas nacionales no siempre muestran quebradas cortas que crecen en minutos. Aquí se estiman aparte: a menos de unos 150 m del cauce y hasta 2 m por encima, en zonas con al menos 40 m de desnivel.</p>
   <h3>Población y servicios</h3>
@@ -86,6 +87,6 @@
   <p class="cred">Elaborado por: Diego Jurado - LANDA</p>
 </dialog>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<script src="js/landa.js?v=10"></script>
+<script src="js/landa.js?v=11"></script>
 </body>
 </html>
