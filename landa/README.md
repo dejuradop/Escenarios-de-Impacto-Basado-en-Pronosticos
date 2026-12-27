@@ -14,3 +14,5 @@ Los enlaces guardan la vista. Ejemplo: `#pob/1322` abre población en San Vicent
 La prioridad ordena el seguimiento; no confirma que algo vaya a pasar en un sitio. Expuesto no es afectado. El acceso es un modelo.
 
 Elaborado por: Diego Jurado - LANDA
+
+Actualización del 26 de diciembre, noche: lluvia medida en 173 estaciones (visor del INAMHI, `data/estaciones.json`) y máximos de Ambiand (`data/amb_28.json` a `amb_30.json`).

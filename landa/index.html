@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<link rel="stylesheet" href="css/landa.css?v=7">
+<link rel="stylesheet" href="css/landa.css?v=8">
 </head>
 <body>
 <header class="cab">
@@ -58,9 +58,11 @@
   <p>Este tablero junta el pronóstico de lluvia con el estado del suelo, los ríos, los eventos recientes y los mapas de susceptibilidad. Señala dónde conviene poner atención. No confirma que algo vaya a pasar en un sitio.</p>
   <h3>Lluvia</h3>
   <p>Se compararon seis modelos (GFS, ECMWF, ICON, GEM, UKMO y ARPEGE) y dos grupos de escenarios (GEFS y ECMWF ENS), con la corrida del 26 de diciembre a las 07:00. Lluvia fuerte es 20 mm o más en 24 horas, de 07:00 a 07:00, en al menos la mitad de los modelos. ARPEGE llega hasta el 29.</p>
+  <p>Ambiand se muestra aparte, porque da máximos y su mapa se tomó de una imagen. Casi toda el área donde da 40 mm o más (94 %) ya estaba dentro de la zona de lluvia fuerte del escenario. Lo que queda fuera está sobre todo en Quito, Eloy Alfaro, Rioverde y San Lorenzo. Ambiand no cambia las cifras de personas expuestas.</p>
   <h3>Lluvia caída y pronóstico</h3>
-  <p>En la costa de Esmeraldas llovió más de lo previsto el 24 y 25 de diciembre. En la estación San Mateo el INAMHI midió 88,4 mm; los modelos daban entre 17 y 58. La versión anterior, del 24 al 28, no la marcó en prioridad alta por esa razón. Por eso esta versión agrega una regla: donde el suelo está casi saturado, la prioridad sube al menos a media, aunque se espere poca lluvia.</p>
-  <p>El mapa de lluvia caída usa CMORPH2, de la NOAA. En San Mateo dio 89,6 mm. Es la única estación con la que se pudo comparar.</p>
+  <p>En la costa de Esmeraldas llovió más de lo previsto el 24 y 25 de diciembre. En la estación San Mateo cayeron 140,6 mm, de 07:00 del 24 a 07:00 del 26; los modelos daban entre 17 y 58. El primer reporte del INAMHI, usado antes aquí, decía 88,4 mm; el visor de estaciones ya muestra más. La versión anterior, del 24 al 28, no la marcó en prioridad alta por esa razón. Por eso esta versión agrega una regla: donde el suelo está casi saturado, la prioridad sube al menos a media, aunque se espere poca lluvia.</p>
+  <p>Los círculos son 173 estaciones del visor del INAMHI con los dos días completos (al menos 22 de 24 horas por día). Unas son del INAMHI y otras de CELEC, EPMAPS, universidades y otras entidades. Son datos automáticos sin revisión final. Se dejó fuera Chunchi, porque su sensor da saltos dudosos, y Tabiazo, en Esmeraldas, porque le faltan horas.</p>
+  <p>El fondo usa CMORPH2, de la NOAA. Frente a las estaciones, la correlación es 0,80. En las nueve con 80 mm o más midió casi la mitad de lo que cayó (58 mm, frente a 107).</p>
   <h3>Marea</h3>
   <p>Se comparó la tabla del INOCAR con nueve mareógrafos. Siguió la tabla en San Lorenzo, Esmeraldas, Manta, La Libertad y Puerto Bolívar, con diferencias de 0,1 m o menos. En Guayaquil y Puná subió entre 0,2 y 0,3 m más el 23 y 24, y el escenario ya lo suma. La tabla usada llega al 28; para los otros días se mantuvo ese nivel, por precaución. En Bahía de Caráquez y Puerto López marcó menos.</p>
   <h3>Saturación del suelo</h3>
@@ -78,12 +80,12 @@
   <h3>Asistencia humanitaria</h3>
   <p>Sigue los Informes 7 y 8. Cuenta a quienes viven donde el satélite ya vio agua o en laderas muy inestables, y a quienes viven en casas precarias en el resto de la zona. De ellos, 9,7 % necesitaría alojamiento temporal, según el Plan de Acción Nacional. No incluye a quienes viven junto a quebradas. Las personas ya alojadas vienen del SitRep 167 y se muestran aparte. En Esmeraldas se agrega un cálculo aparte por la evacuación y los daños ya reportados. Los estándares de agua y saneamiento son del Manual Esfera.</p>
   <h3>Fuentes</h3>
-  <p>SNGR (SitRep 167 y base de eventos al 21 de diciembre), INOCAR, INAMHI, INEC, MSP, MINEDEC, MIT, ECU 911, ARCONEL, CONALI, NOAA, red IOC-UNESCO de mareógrafos, ECMWF, DWD, Met Office, Météo-France (vía Open-Meteo), Servicio Meteorológico de Canadá, Ministerio de Ambiente y Energía, prensa nacional y OpenStreetMap.</p>
+  <p>SNGR (SitRep 167 y base de eventos al 21 de diciembre), INOCAR, INAMHI, INEC, MSP, MINEDEC, MIT, ECU 911, ARCONEL, CONALI, NOAA, Ambiand, red IOC-UNESCO de mareógrafos, ECMWF, DWD, Met Office, Météo-France (vía Open-Meteo), Servicio Meteorológico de Canadá, Ministerio de Ambiente y Energía, prensa nacional y OpenStreetMap.</p>
   <h3>Descarga</h3>
   <p><button type="button" class="bt" id="csv">Descargar datos por cantón (CSV)</button></p>
   <p class="cred">Elaborado por: Diego Jurado - LANDA</p>
 </dialog>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<script src="js/landa.js?v=9"></script>
+<script src="js/landa.js?v=10"></script>
 </body>
 </html>
