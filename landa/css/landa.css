@@ -53,3 +53,7 @@ dialog{border:0;border-radius:12px;max-width:660px;width:calc(100% - 28px);max-h
 .di.al{background:#FBE1E8;border-left:5px solid #D4215E}.cx{display:flex;align-items:center;justify-content:center;background:#C0182B;color:#fff;font:800 17px/1 Figtree,sans-serif;border:2px solid #fff;border-radius:50%;box-shadow:0 1px 4px rgba(0,0,0,.4)}.cx.cp{background:#E08A00;font-size:14px}.br.bx{cursor:default}.br.bx:hover{background:none}.br.bx.on:hover{background:var(--b)}.dias .ob{border-color:#D4215E;color:#8E0B45}.dias .ob[aria-pressed=true]{background:#D4215E;color:#fff;border-color:#D4215E}td .cl{display:block}
 .lk{border:0;background:none;padding:0;color:#8E0B45;font-weight:700;text-decoration:underline;cursor:pointer}
 .rn span{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;font:700 11.5px/1.2 Figtree,sans-serif;color:#8E0B45;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff,0 0 4px #fff}.rn.rt span{color:#8A4B00;font-weight:600;font-size:11px}.leaflet-nom-pane{pointer-events:none}
+.cu{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.evt td:nth-child(n+2),.evt th:nth-child(n+2){text-align:right}.evt .cl u{display:inline-block;width:9px;height:9px;border-radius:2px;margin:0 4px 0 2px}.evt .lk{text-align:left}
+.chk{margin:6px 0 10px;padding-left:20px}.chk li{margin:0 0 7px;line-height:1.45}
+.bt-k{display:inline-block;text-decoration:none;background:#123D24;color:#fff;border-color:#123D24}

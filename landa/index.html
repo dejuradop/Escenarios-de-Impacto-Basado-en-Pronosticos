@@ -4,21 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Escenario de Impacto Basado en Pronósticos - ENOS 2026 · LANDA</title>
-<meta name="description" content="Dónde puede llover fuerte, inundarse o deslizarse en Ecuador del 27 al 31 de diciembre de 2026, qué pasa hoy y qué población, servicios y comunidades están en la zona.">
+<meta name="description" content="Dónde puede llover fuerte, inundarse o deslizarse en Ecuador del 30 de diciembre de 2026 al 3 de enero de 2027, qué zonas revisar primero para evacuar y qué población y servicios están ahí.">
 <meta name="theme-color" content="#123D24">
 <link rel="icon" href="img/landa.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<link rel="stylesheet" href="css/landa.css?v=9">
+<link rel="stylesheet" href="css/landa.css?v=10">
 </head>
 <body>
 <header class="cab">
   <img src="img/landa.png" alt="Landa, by Diego Jurado" width="64" height="64">
   <div class="cab-t">
     <h1>Escenario de Impacto Basado en Pronósticos - ENOS 2026</h1>
-    <p>Ecuador, 27 al 31 de diciembre de 2026 <span class="corte">Datos al 26 de diciembre</span></p>
+    <p>Ecuador, 30 de diciembre de 2026 al 3 de enero de 2027 <span class="corte">Datos al 29 de diciembre</span></p>
   </div>
   <div class="cab-f">
     <label class="campo"><span>Provincia</span><select id="prov"><option value="">Todo el Ecuador continental</option></select></label>
@@ -57,36 +57,39 @@
   <h2>Cómo se hizo</h2>
   <p>Este tablero junta el pronóstico de lluvia con el estado del suelo, los ríos, los eventos recientes y los mapas de susceptibilidad. Señala dónde conviene poner atención. No confirma que algo vaya a pasar en un sitio.</p>
   <h3>Lluvia</h3>
-  <p>Se compararon seis modelos (GFS, ECMWF, ICON, GEM, UKMO y ARPEGE) y dos grupos de escenarios (GEFS y ECMWF ENS), con la corrida del 26 de diciembre a las 07:00. A ellos se suma Ambiand como una fuente más. Lluvia fuerte es 20 mm o más en 24 horas, de 07:00 a 07:00, en al menos la mitad de las fuentes. Ambiand da máximos, por eso cuenta desde 40 mm. ARPEGE llega hasta el 29 y Ambiand hasta el 30.</p>
+  <p>Se compararon seis modelos (GFS, ECMWF, ICON, GEM, UKMO y ARPEGE) y dos grupos de escenarios (GEFS y ECMWF ENS), con la corrida del 29 de diciembre a las 19:00. A ellos se suma Ambiand como una fuente más. Lluvia fuerte es 20 mm o más en 24 horas, de 07:00 a 07:00, en al menos la mitad de las fuentes. Ambiand da máximos, por eso cuenta desde 40 mm. ARPEGE llega hasta el 1 de enero. Ambiand cubre los cinco días y se tomó de su imagen del 30 de diciembre.</p>
+  <h3>Zonas para evacuar</h3>
+  <p>Responde a la resolución del COE Nacional del 29 de diciembre. Junta cuatro partes: laderas con susceptibilidad alta o muy alta a deslizamientos; zonas con susceptibilidad alta a inundación; 100 m a cada lado de los ríos con nombre; y quebradas al pie de ladera. Cada punto cuenta en una sola.</p>
+  <p>«Revisar primero» es la parte que también está en el escenario de impacto, y las orillas de ríos donde la inundación está en prioridad alta. En la provincia de Esmeraldas suma toda la zona de la orden 012-COE-P-ESM-2026. «Después» es zona de riesgo con lluvia fuerte prevista.</p>
+  <p>Las personas vienen del Censo 2022: por manzana en zonas amanzanadas y por área en el campo. Las construcciones son las de Google Open Buildings, vistas desde satélite: cuenta techos, no viviendas, y puede haber errores o casas nuevas que falten. Por eso las cifras de personas difieren un poco de las de la pestaña Población.</p>
+  <p>Cada construcción toma el nombre del lugar conocido más cercano: hasta 900 m en la ciudad y 2,5 km en el campo. El nombre puede no ser el que usa la gente. Los posibles sitios vienen de la lista de la SNGR y de OpenStreetMap, a más de 100 m de la zona de riesgo. No incluyen unidades educativas y nadie los ha confirmado.</p>
+  <p>El COE Nacional cita 69 informes técnicos con 157.172 personas a 500 m o menos de los sitios evaluados. Esos informes no están publicados y no se usan aquí. Si su municipio tiene uno, ese informe vale más que este mapa.</p>
   <h3>Lluvia caída y pronóstico</h3>
-  <p>En la costa de Esmeraldas llovió más de lo previsto el 24 y 25 de diciembre. En la estación San Mateo cayeron 140,6 mm, de 07:00 del 24 a 07:00 del 26; los modelos daban entre 17 y 58. El primer reporte del INAMHI, usado antes aquí, decía 88,4 mm; el visor de estaciones ya muestra más. La versión anterior, del 24 al 28, no la marcó en prioridad alta por esa razón. Por eso esta versión agrega una regla: donde el suelo está casi saturado, la prioridad sube al menos a media, aunque se espere poca lluvia.</p>
-  <p>Los círculos son 173 estaciones del visor del INAMHI con los dos días completos (al menos 22 de 24 horas por día). Unas son del INAMHI y otras de CELEC, EPMAPS, universidades y otras entidades. Son datos automáticos sin revisión final. Se dejó fuera Chunchi, porque su sensor da saltos dudosos, y Tabiazo, en Esmeraldas, porque le faltan horas.</p>
-  <p>El fondo usa CMORPH2, de la NOAA. Frente a las estaciones, la correlación es 0,80. En las nueve con 80 mm o más midió casi la mitad de lo que cayó (58 mm, frente a 107).</p>
+  <p>Los círculos son 168 estaciones del visor del INAMHI con los tres días casi completos (al menos 22 de 24 horas el 27 y el 28, y 20 el 29). Unas son del INAMHI y otras de CELEC, EPMAPS, universidades y otras entidades. Son datos automáticos sin revisión final. Se dejó fuera Chunchi, porque su sensor da saltos dudosos. Se comparan con la corrida de los modelos del 26 de diciembre.</p>
+  <p>El fondo usa CMORPH2, de la NOAA. Frente a las estaciones, la correlación es 0,70. En las catorce con 80 mm o más midió cerca de la mitad de lo que cayó (54 mm, frente a 101).</p>
   <h3>Marea</h3>
-  <p>Se comparó la tabla del INOCAR con nueve mareógrafos. Siguió la tabla en San Lorenzo, Esmeraldas, Manta, La Libertad y Puerto Bolívar, con diferencias de 0,1 m o menos. En Guayaquil y Puná subió entre 0,2 y 0,3 m más el 23 y 24, y el escenario ya lo suma. La tabla usada llega al 28; para los otros días se mantuvo ese nivel, por precaución. En Bahía de Caráquez y Puerto López marcó menos.</p>
+  <p>El 30 de diciembre hay cuarto menguante. Por eso el escenario ya no sube la prioridad por aguaje, como hizo en Navidad.</p>
   <h3>Saturación del suelo</h3>
-  <p>Se usa el índice de precipitación antecedente (API) del 25 de diciembre. Resume la lluvia de los días anteriores en una escala de 1 a 4. Un valor alto indica que es más probable que el suelo esté saturado. No es una medición en el terreno.</p>
+  <p>Se usa el índice de precipitación antecedente (API) del 25 de diciembre. Resume la lluvia de los días anteriores en una escala de 1 a 4. Es el último disponible: no incluye la lluvia del 26 al 29, y el suelo puede estar más húmedo en algunas zonas. Un valor alto indica que es más probable que el suelo esté saturado. No es una medición en el terreno.</p>
   <h3>Prioridad alta</h3>
   <p>En laderas: terreno propenso, lluvia fuerte prevista, suelo húmedo y eventos recientes cerca. En inundaciones: terreno propenso, lluvia fuerte y al menos dos señales más, como suelo húmedo, eventos cercanos, agua vista por satélite o un río desbordado.</p>
-  <h3>Zona de la orden de evacuación en Esmeraldas</h3>
-  <p>La Resolución 012-COE-P-ESM-2026 ordena salir de zonas de riesgo alto y muy alto, áreas inundables y riberas de ríos, pero no publica un mapa. Aquí se estima con cuatro partes: laderas con susceptibilidad alta o muy alta a deslizamientos; zonas con susceptibilidad alta a inundación; 100 m a cada lado de los ríos con nombre; y quebradas al pie de ladera con suelo saturado, que se suman aparte. La población viene del Censo 2022, por manzana en zonas urbanas y repartida por área en zonas rurales. De los 40 eventos ubicados del 25 de diciembre, 36 están en la zona o a 100 m o menos. No reemplaza lo que diga cada COE cantonal.</p>
   <h3>Situación actual</h3>
-  <p>Los ríos se dibujan dentro del cantón que los reporta, con trazados del IGM y de OpenStreetMap. No todo el tramo está desbordado. Los que quedan como punto no tienen trazado conocido. Junta el SitRep 167 de la SNGR (26 de diciembre, 10:48), reportes oficiales y prensa nacional. Los eventos de Esmeraldas se ubicaron por barrio o sector. El derrame de crudo sigue la versión del Ministerio de Ambiente y Energía.</p>
+  <p>Los ríos se dibujan dentro del cantón que los reporta, con trazados del IGM y de OpenStreetMap. No todo el tramo está desbordado. Los que quedan como punto no tienen trazado conocido. Junta el SitRep 173 de la SNGR (29 de diciembre, 15:10), su base de eventos y prensa nacional. El mapa muestra 181 eventos del 22 al 27 de diciembre, con la coordenada de la SNGR. El derrame de crudo sigue la versión del Ministerio de Ambiente y Energía.</p>
   <h3>Quebradas al pie de ladera</h3>
   <p>Los mapas nacionales no siempre muestran quebradas cortas que crecen en minutos. Aquí se estiman aparte: a menos de unos 150 m del cauce y hasta 2 m por encima, en zonas con al menos 40 m de desnivel.</p>
   <h3>Población y servicios</h3>
   <p>La población es una estimación con el Censo 2022. Expuesto quiere decir que está dentro de la zona, no que esté afectado o dañado.</p>
   <h3>Acceso</h3>
-  <p>Es un modelo de la red vial. Supone que se inundan las vías bajas y que se corta el paso en laderas muy inestables. No es un reporte de vías cerradas. Los cierres del 26 de diciembre en Esmeraldas se muestran aparte.</p>
+  <p>Es un modelo de la red vial. Supone que se inundan las vías bajas y que se corta el paso en laderas muy inestables. No es un reporte de vías cerradas. Los reportes de cierre del 26 al 29 de diciembre se muestran aparte.</p>
   <h3>Asistencia humanitaria</h3>
-  <p>Sigue los Informes 7 y 8. Cuenta a quienes viven donde el satélite ya vio agua o en laderas muy inestables, y a quienes viven en casas precarias en el resto de la zona. De ellos, 9,7 % necesitaría alojamiento temporal, según el Plan de Acción Nacional. No incluye a quienes viven junto a quebradas. Las personas ya alojadas vienen del SitRep 167 y se muestran aparte. En Esmeraldas se agrega un cálculo aparte por la evacuación y los daños ya reportados. Los estándares de agua y saneamiento son del Manual Esfera.</p>
+  <p>Cuenta a quienes viven donde el satélite ya vio agua o en laderas muy inestables, y a quienes viven en casas precarias en el resto de la zona. De ellos, 9,7 % necesitaría alojamiento temporal, según el Plan de Acción Nacional. No incluye a quienes viven junto a quebradas. Las personas ya alojadas vienen del SitRep 173 y se muestran aparte. En Esmeraldas se agrega un cálculo aparte por la orden de evacuación. Los estándares de agua y saneamiento son del Manual Esfera.</p>
   <h3>Fuentes</h3>
-  <p>SNGR (SitRep 167 y base de eventos al 21 de diciembre), INOCAR, INAMHI, INEC, MSP, MINEDEC, MIT, ECU 911, ARCONEL, CONALI, NOAA, Ambiand, red IOC-UNESCO de mareógrafos, ECMWF, DWD, Met Office, Météo-France (vía Open-Meteo), Servicio Meteorológico de Canadá, Ministerio de Ambiente y Energía, prensa nacional y OpenStreetMap.</p>
+  <p>COE Nacional, SNGR (SitRep 173 y base de eventos al 27 de diciembre), INAMHI, INEC, MSP, MINEDEC, MIT, ECU 911, ARCONEL, CONALI, NOAA, Ambiand, ECMWF, DWD, Met Office, Météo-France (vía Open-Meteo), Servicio Meteorológico de Canadá, Ministerio de Ambiente y Energía, prensa nacional, OpenStreetMap y Google Open Buildings (CC BY 4.0).</p>
   <h3>Descarga</h3>
   <p><button type="button" class="bt" id="csv">Descargar datos por cantón (CSV)</button></p>
   <p class="cred">Elaborado por: Diego Jurado - LANDA</p>
 </dialog>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<script src="js/landa.js?v=11"></script>
+<script src="js/landa.js?v=12"></script>
 </body>
 </html>
