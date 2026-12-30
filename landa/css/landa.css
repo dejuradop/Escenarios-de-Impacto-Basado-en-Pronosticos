@@ -57,3 +57,4 @@ dialog{border:0;border-radius:12px;max-width:660px;width:calc(100% - 28px);max-h
 .evt td:nth-child(n+2),.evt th:nth-child(n+2){text-align:right}.evt .cl u{display:inline-block;width:9px;height:9px;border-radius:2px;margin:0 4px 0 2px}.evt .lk{text-align:left}
 .chk{margin:6px 0 10px;padding-left:20px}.chk li{margin:0 0 7px;line-height:1.45}
 .bt-k{display:inline-block;text-decoration:none;background:#123D24;color:#fff;border-color:#123D24}
+.s65 i{display:flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:6px;border:2px solid #fff;box-shadow:0 0 0 1px #1E2A22;color:#fff;font:800 11px/1 Figtree,sans-serif;font-style:normal;box-sizing:border-box}
